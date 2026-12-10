@@ -46,28 +46,32 @@ PubSubClient mqttClient(wifiClient);
 unsigned long lastPublishMs = 0;
 unsigned long sendCount = 0;
 
-// Auto-détection des broches I2C de l'OLED (HW-364B : SDA=14/D5, SCL=12/D6 ; NodeMCU std : 4/5 ou 5/4)
+// Auto-détection des broches I2C et de l'adresse de l'OLED (HW-364B : SDA=12/D6, SCL=14/D5)
 bool initOLED() {
   const uint8_t candidates[][2] = {
-    {14, 12}, // HW-364B (D5 = SDA, D6 = SCL)
+    {12, 14}, // HW-364B standard (D6 = SDA, D5 = SCL)
+    {14, 12}, // HW-364B inversé  (D5 = SDA, D6 = SCL)
     {4, 5},   // NodeMCU standard (D2 = SDA, D1 = SCL)
-    {5, 4}    // Variante inversée (D1 = SDA, D2 = SCL)
+    {5, 4}    // NodeMCU inversé  (D1 = SDA, D2 = SCL)
   };
+  const uint8_t addrs[] = {0x3C, 0x3D};
 
-  for (size_t i = 0; i < 3; i++) {
+  for (size_t i = 0; i < 4; i++) {
     uint8_t sda = candidates[i][0];
     uint8_t scl = candidates[i][1];
     Wire.begin(sda, scl);
-    Wire.beginTransmission(OLED_ADDR);
-    if (Wire.endTransmission() == 0) {
-      // periphBegin = false pour conserver nos broches Wire.begin(sda, scl)
-      if (display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR, true, false)) {
-        display.clearDisplay();
-        display.setTextColor(SSD1306_WHITE);
-        display.setTextSize(1);
-        display.display();
-        Serial.printf("OLED SSD1306 détecté sur SDA=GPIO%d, SCL=GPIO%d\n", sda, scl);
-        return true;
+    for (size_t a = 0; a < 2; a++) {
+      Wire.beginTransmission(addrs[a]);
+      if (Wire.endTransmission() == 0) {
+        // periphBegin = false pour conserver nos broches Wire.begin(sda, scl)
+        if (display.begin(SSD1306_SWITCHCAPVCC, addrs[a], true, false)) {
+          display.clearDisplay();
+          display.setTextColor(SSD1306_WHITE);
+          display.setTextSize(1);
+          display.display();
+          Serial.printf("OLED SSD1306 détecté sur SDA=GPIO%d, SCL=GPIO%d (addr=0x%02X)\n", sda, scl, addrs[a]);
+          return true;
+        }
       }
     }
   }

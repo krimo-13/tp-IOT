@@ -7,31 +7,22 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
   <header class="topbar">
     <button id="btn-sidebar" class="icon-btn" title="Réduire / afficher la sidebar">☰</button>
     <h1>TP IoT — Surveillance des labs</h1>
+    <span id="connection-status" class="connection-status">Connexion…</span>
   </header>
-
   <div class="layout">
-    
     <aside id="sidebar" class="sidebar">
       <nav class="tabs">
         <button class="tab active" data-lab="lab1">Lab 1</button>
         <button class="tab" data-lab="lab2">Lab 2</button>
         <button class="tab" data-lab="lab3">Lab 3</button>
-        
       </nav>
-
       <div id="resizer" class="resizer" title="Glisser pour redimensionner"></div>
     </aside>
-
-
-    <main id="content" class="content">
-      <section class="grid" id="grid"></section>
-    </main>
+    <main id="content" class="content"><section class="grid" id="grid"></section></main>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>

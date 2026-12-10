@@ -40,21 +40,63 @@ float randomFloat1Dec(float minVal, float maxVal) {
   return r / 10.0f;
 }
 
+const char* wifiStatusText(wl_status_t st) {
+  switch (st) {
+    case WL_IDLE_STATUS:     return "IDLE";
+    case WL_NO_SSID_AVAIL:   return "NO_SSID_AVAIL (reseau introuvable)";
+    case WL_CONNECT_FAILED:  return "CONNECT_FAILED (echec connexion)";
+    case WL_WRONG_PASSWORD:  return "WRONG_PASSWORD (mot de passe incorrect)";
+    case WL_DISCONNECTED:    return "DISCONNECTED";
+    case WL_CONNECTED:       return "CONNECTED";
+    default:                 return "AUTRE";
+  }
+}
+
 void connectWiFi() {
   if (WiFi.status() == WL_CONNECTED) {
     return;
   }
 
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect(true);
+  delay(200);
+
+  Serial.println("Scan des réseaux Wi-Fi 2,4 GHz visibles :");
+  int n = WiFi.scanNetworks();
+  if (n <= 0) {
+    Serial.println("  Aucun réseau 2,4 GHz détecté.");
+  } else {
+    for (int i = 0; i < n; i++) {
+      Serial.print("  - \"");
+      Serial.print(WiFi.SSID(i));
+      Serial.print("\" (RSSI=");
+      Serial.print(WiFi.RSSI(i));
+      Serial.print(" dBm, ch=");
+      Serial.print(WiFi.channel(i));
+      Serial.println(")");
+    }
+  }
+  WiFi.scanDelete();
+
   Serial.print("Connexion au Wi-Fi \"");
   Serial.print(WIFI_SSID);
   Serial.print("\"");
 
-  WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
+  int tries = 0;
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
+    tries++;
+    if (tries % 10 == 0) {
+      wl_status_t st = WiFi.status();
+      Serial.print(" [status=");
+      Serial.print((int)st);
+      Serial.print(": ");
+      Serial.print(wifiStatusText(st));
+      Serial.println("]");
+    }
   }
 
   Serial.println();

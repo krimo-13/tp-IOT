@@ -1,0 +1,242 @@
+/* ============================================================
+   TP IoT — Style (thème clair)
+   ============================================================ */
+
+:root {
+  --bg: #f3f5f8;
+  --blanc: #ffffff;
+  --bordure: #dfe3ea;
+  --texte: #1c2128;
+  --gris: #5a6472;
+  --bleu: #2b7de9;
+  --rouge: #d93025;
+  --vert: #1e9e57;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--texte);
+}
+
+/* ------- En-tête ------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 14px;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.topbar h1 {
+  margin: 0;
+  flex: 1;
+  font-size: 16px;
+}
+
+#btn-sidebar {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  background: transparent;
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#btn-sidebar:hover {
+  background: rgba(43, 125, 233, 0.12);
+  border-color: var(--bleu);
+}
+
+/* ------- Mise en page ------- */
+.layout {
+  display: flex;
+  height: calc(100vh - 52px);
+}
+
+/* ------- Sidebar ------- */
+.sidebar {
+  position: relative;
+  width: 260px;
+  min-width: 200px;
+  max-width: 500px;
+  padding: 14px;
+  background: var(--blanc);
+  border-right: 1px solid var(--bordure);
+  overflow: hidden;
+  transition: width 0.25s, padding 0.25s, border-color 0.25s;
+}
+
+/* Sidebar masquée */
+.sidebar.hidden {
+  width: 0 !important;
+  min-width: 0;
+  padding: 0;
+  border-right-color: transparent;
+}
+
+.sidebar.hidden .tabs,
+.sidebar.hidden .resizer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------- Onglets ------- */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tab {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gris);
+  background: transparent;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.tab:hover {
+  color: var(--texte);
+  border-color: var(--bleu);
+  transform: translateX(2px);
+}
+
+.tab.active {
+  color: #fff;
+  background: var(--bleu);
+  border-color: var(--bleu);
+}
+
+/* ------- Poignée de redimensionnement ------- */
+.resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  transition: background 0.2s;
+}
+
+.resizer:hover,
+.resizer.dragging {
+  background: var(--bleu);
+}
+
+/* ------- Zone principale ------- */
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  height: 100%;
+}
+
+/* ------- Carte capteur ------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 14px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card.appear {
+  animation: apparition 0.35s ease both;
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Carte en alerte */
+.card.alert { border-color: var(--rouge); }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card-unit {
+  font-size: 12px;
+  color: var(--gris);
+  font-weight: 400;
+}
+
+.card-current {
+  margin: 8px 0 2px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--bleu);
+}
+
+.card.alert .card-current { color: var(--rouge); }
+
+.card-stats {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.card-stats b { color: var(--texte); }
+
+.card canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 90px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+/* ------- Voyant mouvement ------- */
+.led {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+.led .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--vert);
+  transition: background 0.2s;
+}
+
+.led.on { color: var(--rouge); }
+.led.on .dot { background: var(--rouge); }

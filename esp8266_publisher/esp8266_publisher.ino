@@ -13,10 +13,10 @@
 #include <PubSubClient.h>
 
 // ===================== CONFIGURATION A MODIFIER =====================
-const char* WIFI_SSID     = "VOTRE_WIFI_TELEPHONE";     // Nom du partage de connexion (2,4 GHz obligatoire)
-const char* WIFI_PASSWORD = "VOTRE_MOT_DE_PASSE";       // Mot de passe du partage de connexion
+const char* WIFI_SSID     = "Abdelkrim";                // Nom du partage de connexion (2,4 GHz obligatoire)
+const char* WIFI_PASSWORD = "15102003";                 // Mot de passe du partage de connexion
 
-const char* MQTT_HOST     = "192.168.43.100";           // Adresse IPv4 de votre PC sur le Wi-Fi du téléphone (ipconfig)
+const char* MQTT_HOST     = "10.41.4.94";               // Adresse IPv4 du PC Mosquitto (ZBOOK) sur le Wi-Fi du téléphone
 const uint16_t MQTT_PORT  = 1883;
 // ====================================================================
 
